@@ -1,3 +1,5 @@
+# Copyright 2024-2026 NXP
+# SPDX-License-Identifier: LicenseRef-LA_OPT_NXP_v1.4
 SUMMARY = "Launcher for LLMs running on Ara-2"
 DESCRIPTION = "NXP launcher designed for supported Large Language Models (LLMs) accelerated by the Ara240 DNPU at the edge"
 HOMEPAGE = "https://github.com/nxp-imx-support/llm-edge-studio"
@@ -7,7 +9,7 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=c527c8e980c6f87bb58ff58f3351e23d"
 SRC_URI = "${LLM_EDGE_STUDIO_SRC};branch=${SRCBRANCH}"
 LLM_EDGE_STUDIO_SRC ?= "git://github.com/nxp-imx-support/llm-edge-studio.git;protocol=https"
 SRCBRANCH = "main"
-SRCREV = "aa5edaa6b9432eb9c1b5a077a7303eb2fe3da071"
+SRCREV = "9afdea8ff3895192aa8905257f96e0c24d0ec1a9"
 
 inherit qt6-cmake
 

@@ -1,16 +1,15 @@
+# Copyright 2024-2026 NXP
+# SPDX-License-Identifier: LicenseRef-LA_OPT_NXP_v1.4
 SUMMARY = "i.MX Smart Device Gateway with Ara240 DNPU"
 DESCRIPTION = "Recipe for i.MX Smart Device Gateway. Centralizes intelligence in one powerful server. Devices become voice-enabled endpoints—lightweight, affordable, and infinitely capable."
 LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=c527c8e980c6f87bb58ff58f3351e23d"
 
 SRC_URI = "${SMART_DEVICE_GATEWAY_SRC};branch=${SRCBRANCH}"
-SRC_URI += "file://0001-Patch-to-smart-device-gateway-on-gopoint.patch"
-SRC_URI += "file://install.sh"
-SRC_URI += "file://launch_smart_device_gateway.sh"
 
 SMART_DEVICE_GATEWAY_SRC ?= "git://github.com/nxp-imx-support/smart-device-gateway.git;protocol=https"
 SRCBRANCH = "main"
-SRCREV = "1aca173846a1a518a3d2d5754f75eed704fe75d8"
+SRCREV = "cbb5528a9d7a08daf55fbeef887a34cf57321ae1"
 
 inherit python_setuptools_build_meta
 
@@ -27,12 +26,12 @@ do_install() {
     install -d ${D}${datadir}/python-wheels
     install -m 0644 ${UNPACKDIR}/../dist/*.whl ${D}${datadir}/python-wheels
 
-    # Install the main install.sh from files/ directory
+    # Install the main install.sh from scripts/ directory
     install -d ${D}${datadir}/smart-device-gateway
-    install -m 0755 ${UNPACKDIR}/install.sh ${D}${datadir}/smart-device-gateway/install.sh
+    install -m 0755 ${S}/scripts/install.sh ${D}${datadir}/smart-device-gateway/install.sh
 
-    # Install launcher script from files/ directory
-    install -m 0755 ${UNPACKDIR}/launch_smart_device_gateway.sh ${D}${datadir}/smart-device-gateway/launch_smart_device_gateway.sh
+    # Install launcher script from scripts/ directory
+    install -m 0755 ${S}/scripts/launch_smart_device_gateway.sh ${D}${datadir}/smart-device-gateway/launch_smart_device_gateway.sh
     
     # Install demo_tools/install.sh as install_espeak-ng.sh
     install -m 0755 ${S}/demo_tools/install.sh ${D}${datadir}/smart-device-gateway/install_espeak-ng.sh

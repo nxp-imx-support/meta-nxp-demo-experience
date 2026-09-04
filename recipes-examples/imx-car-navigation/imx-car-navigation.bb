@@ -5,7 +5,7 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=3b83ef96387f14655fc854ddc3c6bd57"
 
 inherit setuptools3
 
-SRC_URI = "git://github.com/CANopenNode/CANopenLinux.git;branch=master;protocol=https"
+SRC_URI = "gitsm://github.com/CANopenNode/CANopenLinux.git;branch=master;protocol=https"
 SRCREV = "52ffe7acb039dd669bc523440272296081fa8f00"
 
 RDEPENDS:${PN} += " python-canopen"

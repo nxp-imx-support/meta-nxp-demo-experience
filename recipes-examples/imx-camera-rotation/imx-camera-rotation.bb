@@ -8,7 +8,7 @@ IMX_VIDEO_ROTATION_DIR = "${GPNT_APPS_FOLDER}/scripts/multimedia/imx-camera-rota
 
 NXP_IMX_VIDEO_ROTATION_SRC ?= "git://github.com/nxp-imx-support/imx-camera-rotation.git;protocol=https"
 SRCBRANCH = "main"
-SRCREV = "a4cb6559cff20ed4a6056b6f0f4364bbf008037d"
+SRCREV = "e8d7f8bf0629a1558d3e9853c20683f5d59afabd"
 
 SRC_URI = "${NXP_IMX_VIDEO_ROTATION_SRC};branch=${SRCBRANCH}"
 

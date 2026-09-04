@@ -1,15 +1,15 @@
 NXP Software Content Register
 
 Release: GoPoint for i.MX Applications Processors
-Version: 4.17
-Date: June 2026
+Version: 5.0
+Date: September 2026
 Outgoing License: LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
 License File: LICENSE.txt
 
 --------------- THIS PACKAGE ---------------
 
 Package:                    meta-nxp-demo-experience
-Release branch:             wrynose-6.18.20-2.0.0
+Release branch:             wrynose-6.18.37-2.1.0
 Outgoing License:           MIT
 License File:               ./licenses/LICENSE.txt
 Package Category:           Software build scripts
@@ -21,7 +21,7 @@ Origin:                     NXP (MIT) Yocto Recipes
 ---------- OTHER REQUIRED PACKAGES ---------
 
 Package:                    nxp-demo-experience
-Release branch:             lf-6.12.49_2.2.0
+Release branch:             lf-6.18.37_2.1.0
 Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
 License File:               nxp-demo-experience/LICENSE.txt
 Package Category:           Demo application
@@ -33,7 +33,7 @@ Origin:                     NXP (BSD-2-Clause)
                             The Qt Company Ltd. (BSD-3-Clause)
 
 Package:                    nxp-demo-experience-demos-list
-Release branch:             lf-6.12.49_2.2.0
+Release branch:             lf-6.18.37_2.1.0
 Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
 License File:               nxp-demo-experience-demos-list/LICENSE.txt
 Package Category:           Configuration
@@ -44,19 +44,63 @@ Origin:                     NXP (Proprietary, BSD-3-Clause, Apache-2.0)
                             Patrick Levin (MIT) https://github.com/patlevin/face-detection-tflite
 
 Package:                    nxp-demo-experience-assets
-Release branch:             lf-6.12.49_2.2.0
+Release branch:             lf-6.18.37_2.1.0
 Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
 License File:               nxp-demo-experience-assets/LICENSE.txt
 Package Category:           Demo application
 Type of content:            Machine learning models, videos, graphics, images, compiled executables
 Description and comments:   GoPoint for i.MX Applications Processors data, models and utility program
 Release Location:           https://github.com/nxp-imx-support/nxp-demo-experience-assets
-Origin:                     NXP (propietary)
+Origin:                     NXP (Proprietary)
                             VIT_Model (BSD-3-Clause)
                             The TensorFlow Authors (Apache-2.0)
                             Google LLC (Apache-2.0)
                             FaceRecognition with FaceNet Android Authors (Apache-2.0)
                             MediaPipe (Apache-2.0) https://developers.google.com/mediapipe/solutions
+
+Package:                    imx-ara2-vision-examples
+Version:                    1.1.0
+Release branch:             main
+Outgoing License:           BSD-3-Clause
+License File:               ara2-vision-examples/LICENSE.txt
+Package Category:           Demo application
+Type of content:            Source code, scripts
+Description and comments:   NXP Ara-2 vision examples for i.MX processors with Ara240 DNPU acceleration
+Release Location:           https://github.com/nxp-imx-support/ara2-vision-examples
+Origin:                     NXP (BSD-3-Clause)
+
+Package:                    imx-llm-edge-studio
+Version:                    2.0.1
+Release branch:             main
+Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
+License File:               llm-edge-studio/LICENSE.txt
+Package Category:           Demo application
+Type of content:            Source code, scripts
+Description and comments:   NXP launcher designed for supported Large Language Models (LLMs) accelerated by the Ara240 DNPU at the edge
+Release Location:           https://github.com/nxp-imx-support/llm-edge-studio
+Origin:                     NXP (Proprietary)
+
+Package:                    imx-vlm-edge-studio
+Version:                    1.0.1
+Release branch:             main
+Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
+License File:               vlm-edge-studio/LICENSE.txt
+Package Category:           Demo application
+Type of content:            Source code, scripts
+Description and comments:   NXP launcher designed for supported Visual Language Models (VLMs) accelerated by the Ara240 DNPU at the edge
+Release Location:           https://github.com/nxp-imx-support/vlm-edge-studio
+Origin:                     NXP (Proprietary)
+
+Package:                    imx-smart-device-gateway
+Version:                    1.0
+Release branch:             main
+Outgoing License:           LA_OPT_Online Code Hosting NXP_Software_License - v1.4 May 2025
+License File:               smart-device-gateway/LICENSE
+Package Category:           Demo application
+Type of content:            Source code, scripts
+Description and comments:   i.MX Smart Device Gateway. Centralizes intelligence in one powerful server. Devices become voice-enabled endpoints.
+Release Location:           https://github.com/nxp-imx-support/smart-device-gateway
+Origin:                     NXP (Proprietary)
 
 Package:                    nxp-nnstreamer-examples
 Version:                    1.8

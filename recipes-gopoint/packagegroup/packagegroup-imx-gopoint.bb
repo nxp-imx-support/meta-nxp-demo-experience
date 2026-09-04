@@ -1,4 +1,5 @@
 # Copyright 2024-2026 NXP
+# SPDX-License-Identifier: MIT
 DESCRIPTION = "Package for GoPoint for i.MX Application Processors"
 
 inherit packagegroup

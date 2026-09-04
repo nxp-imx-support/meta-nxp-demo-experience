@@ -1,3 +1,5 @@
+# Copyright 2024-2026 NXP
+# SPDX-License-Identifier: LicenseRef-LA_OPT_NXP_v1.4
 SUMMARY = "Qt/QML-based application designed for NXP's FRDM i.MX platforms to interact with Vision Models accelerated by the Ara240 DNPU at the edge"
 DESCRIPTION = "NXP launcher designed for supported Visual Language Models (VLMs) accelerated by the Ara240 DNPU at the edge"
 HOMEPAGE = "https://github.com/nxp-imx-support/vlm-edge-studio"
@@ -19,7 +21,7 @@ DEPENDS = " \
 SRC_URI = "${VLM_EDGE_STUDIO_SRC};branch=${SRCBRANCH}"
 VLM_EDGE_STUDIO_SRC ?= "git://github.com/nxp-imx-support/vlm-edge-studio.git;protocol=https"
 SRCBRANCH = "main"
-SRCREV = "a59be29f804336df972d7d4ca6c0829dcf214380"
+SRCREV = "17fac97c6120768578351bf8d1219deeb13d2178"
 
 inherit qt6-cmake
 

@@ -8,7 +8,7 @@ IMX_NNSTREANER_DIR = "${GPNT_APPS_FOLDER}/scripts/machine_learning/nnstreamer"
 
 NXP_NNSTREAMER_EXAMPLES_SRC ?= "git://github.com/nxp-imx/nxp-nnstreamer-examples.git;protocol=https"
 SRCBRANCH = "main"
-SRCREV = "248ec543e64118bede5edc2b79afd2b877929d91"
+SRCREV = "37d3d86f50decd7da855dd1eca9f1a0f5ed6617b"
 
 SRC_URI = "${NXP_NNSTREAMER_EXAMPLES_SRC};branch=${SRCBRANCH}"
 

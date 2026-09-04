@@ -1,3 +1,5 @@
+# Copyright 2024-2026 NXP
+# SPDX-License-Identifier: BSD-3-Clause
 SUMMARY = "NXP Ara-2 vision examples for i.MX processors with Ara240 DNPU acceleration"
 DESCRIPTION = "Real time video processing with AI/ML inference capabilities including object detection, classification, pose estimation, and semantic segmentation"
 HOMEPAGE = "https://github.com/nxp-imx-support/ara2-vision-examples"
@@ -7,7 +9,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=d8ff2d641cc45adce1b1882be29d1e35"
 SRC_URI = "${ARA2_VISION_EXAMPLES_SRC};branch=${SRCBRANCH}"
 ARA2_VISION_EXAMPLES_SRC ?= "git://github.com/nxp-imx-support/ara2-vision-examples.git;protocol=https"
 SRCBRANCH = "main"
-SRCREV = "3c13834f9b28ed951cbb39f8cff039341834cc79"
+SRCREV = "71c73ed05d8cfb1e80680a60cce968797cc45f42"
+PV = "1.1.0+git${SRCPV}"
 
 inherit cmake pkgconfig
 
