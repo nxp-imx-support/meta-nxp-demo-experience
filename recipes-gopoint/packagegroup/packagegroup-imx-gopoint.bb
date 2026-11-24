@@ -14,7 +14,6 @@ DEMOS:append:mx8mp-nxp-bsp = " imx-smart-kitchen \
                         imx-nnstreamer-examples \
                         imx-ebike \
                         imx-lane-detection \
-                        imx-car-navigation \
                         imx-camera-rotation \
                         imx-ara2-vision-examples \
                         imx-llm-edge-studio \
@@ -33,8 +32,6 @@ DEMOS:append:mx93-nxp-bsp = "  imx-voice-player \
                         imx-ebike \
                         imx-ele-app \
                         imx-smart-fitness \
-                        imx-car-navigation \
-                        imx-wifi-selector \
 "
 DEMOS:append:mx95-nxp-bsp = " imx-nnstreamer-examples \
                         imx-camera-rotation \

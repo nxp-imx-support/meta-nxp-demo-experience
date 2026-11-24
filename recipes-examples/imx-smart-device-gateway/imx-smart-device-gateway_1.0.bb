@@ -8,8 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=c527c8e980c6f87bb58ff58f3351e23d"
 SRC_URI = "${SMART_DEVICE_GATEWAY_SRC};branch=${SRCBRANCH}"
 
 SMART_DEVICE_GATEWAY_SRC ?= "git://github.com/nxp-imx-support/smart-device-gateway.git;protocol=https"
-SRCBRANCH = "main"
-SRCREV = "cbb5528a9d7a08daf55fbeef887a34cf57321ae1"
+SRCBRANCH = "release/lf-6.18.54_2.2.0"
+SRCREV = "3332ab2559bce236e6b4b0a1214da2990d29b73f"
 
 inherit python_setuptools_build_meta
 
@@ -19,7 +19,22 @@ DEPENDS = " \
     imx-nxp-ara2 \
 "
 
-RDEPENDS:${PN} += "bash"
+RDEPENDS:${PN} += " \
+    bash \
+    python3-core \
+    python3-venv \
+    python3-pip \
+    python3-pycairo \
+    python3-pygobject \
+    cairo \
+    glib-2.0 \
+    gobject-introspection \
+    pango \
+    gdk-pixbuf \
+    cairo-dev \
+    glib-2.0-dev \
+    gobject-introspection-dev \
+"
 
 do_install() {
     # Install python wheels
@@ -33,9 +48,9 @@ do_install() {
     # Install launcher script from scripts/ directory
     install -m 0755 ${S}/scripts/launch_smart_device_gateway.sh ${D}${datadir}/smart-device-gateway/launch_smart_device_gateway.sh
     
-    # Install demo_tools/install.sh as install_espeak-ng.sh
-    install -m 0755 ${S}/demo_tools/install.sh ${D}${datadir}/smart-device-gateway/install_espeak-ng.sh
-
+    # Install espeak-ng installer from demo_tools/ directory
+    install -m 0755 ${S}/demo_tools/install_espeak-ng.sh ${D}${datadir}/smart-device-gateway/install_espeak-ng.sh
+    
     # Install configuration files
     install -m 0644 ${S}/src/smart_device_gateway/conf/edge-voice.toml ${D}${datadir}/smart-device-gateway/
     install -m 0644 ${S}/src/smart_device_gateway/conf/config.yaml ${D}${datadir}/smart-device-gateway/

@@ -8,8 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=d8ff2d641cc45adce1b1882be29d1e35"
 
 SRC_URI = "${ARA2_VISION_EXAMPLES_SRC};branch=${SRCBRANCH}"
 ARA2_VISION_EXAMPLES_SRC ?= "git://github.com/nxp-imx-support/ara2-vision-examples.git;protocol=https"
-SRCBRANCH = "main"
-SRCREV = "71c73ed05d8cfb1e80680a60cce968797cc45f42"
+SRCBRANCH = "release/lf-6.18.54_2.2.0"
+SRCREV = "14ac8f3eb3c3b55cbdb032b40c996f2020233a42"
 PV = "1.1.0+git${SRCPV}"
 
 inherit cmake pkgconfig
@@ -20,6 +20,8 @@ DEPENDS = " \
     cairo \
     gtk+3 \
     imx-nxp-ara2 \
+    boost \
+    opencv \
 "
 
 RDEPENDS:${PN} = " \

@@ -20,8 +20,8 @@ DEPENDS = " \
 
 SRC_URI = "${VLM_EDGE_STUDIO_SRC};branch=${SRCBRANCH}"
 VLM_EDGE_STUDIO_SRC ?= "git://github.com/nxp-imx-support/vlm-edge-studio.git;protocol=https"
-SRCBRANCH = "main"
-SRCREV = "17fac97c6120768578351bf8d1219deeb13d2178"
+SRCBRANCH = "release/lf-6.18.54_2.2.0"
+SRCREV = "a0e61311c6df0c37f932ac1a3a699cd49502c09a"
 
 inherit qt6-cmake
 

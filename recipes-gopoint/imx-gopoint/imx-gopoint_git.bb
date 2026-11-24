@@ -4,8 +4,8 @@ LICENSE = "Proprietary"
 LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=d8ff2d641cc45adce1b1882be29d1e35"
 
 NXP_DEMO_SRC ?= "git://github.com/nxp-imx-support/nxp-demo-experience.git;protocol=https"
-NXP_DEMO_BRANCH ?= "lf-6.18.37_2.1.0"
-NXP_DEMO_SRCREV ?= "73fa19a58330b6b777af36a1269075954b37ae56"
+NXP_DEMO_BRANCH ?= "lf-6.18.54_2.2.0"
+NXP_DEMO_SRCREV ?= "e90575fd74b35f2ff37d50c08a4a13e000ed538a"
 
 PV = "${NXP_DEMO_BRANCH}+git${NXP_DEMO_SRCREV}"
 

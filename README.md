@@ -126,7 +126,6 @@ meta-nxp-demo-experience/
 │   ├── gopoint-base-apps/               # Example applications package (demo catalog and scripts)
 │   ├── imx-ara2-vision-examples/
 │   ├── imx-camera-rotation/
-│   ├── imx-car-navigation/
 │   ├── imx-ebike/
 │   ├── imx-ele-app/
 │   ├── imx-lane_detection/
@@ -135,10 +134,8 @@ meta-nxp-demo-experience/
 │   ├── imx-smart-device-gateway/
 │   ├── imx-smart-fitness/
 │   ├── imx-smart-kitchen/
-│   ├── imx-video-to-texture/
 │   ├── imx-vlm-edge-studio/
-│   ├── imx-voice-player/
-│   └── imx-wifi-selector/
+│   └── imx-voice-player/
 ├── recipes-extended/
 │   └── qhull/                           # qhull bbappend required by example dependencies
 ├── licenses/
@@ -165,7 +162,7 @@ Releases are tracked against the i.MX Linux software releases. Supported release
 
 | Release | Yocto Project Version | Linux Software Release |
 |----|----|----|
-| Wrynose | 5.4 | 6.18.20_2.0.0<br>6.18.37_2.1.0 |
+| Wrynose | 5.4 | 6.18.20_2.0.0<br>6.18.37_2.1.0<br>6.18.54_2.2.0 |
 | Whinlatter | 5.3 | 6.18.2_1.0.0 |
 | Walnascar | 5.2 | 6.12.20_2.0.0<br>6.12.34_2.1.0<br>6.12.49_2.2.0 |
 | Styhead | 5.1 | 6.12.0_1.0.0 |
@@ -179,23 +176,39 @@ Releases are tracked against the i.MX Linux software releases. Supported release
 | Gatesgarth | 3.2 | 5.10.9_1.0.0 |
 | Zeus | 3.0 | 5.4.47_2.2.0<br>5.4.70_2.3.0<br>5.4.70_2.3.1 |
 
-Each release of this layer uses a Yocto codename branch, for example `wrynose-6.18.37-2.1.0`, while the
+Each release of this layer uses a Yocto codename branch, for example `wrynose-6.18.54-2.2.0`, while the
 companion repositories use `lf-*` branches.
 
-The table below lists the GoPoint framework components for the `lf-6.18.37_2.1.0` release.
+The table below lists the GoPoint framework components for the `lf-6.18.54_2.2.0` release.
 
 | Name | Branch |
 |---|---|
-| `nxp-demo-experience` | `lf-6.18.37_2.1.0` |
-| `nxp-demo-experience-demos-list` | `lf-6.18.37_2.1.0` |
-| `nxp-demo-experience-assets` | `lf-6.18.37_2.1.0` |
-| `meta-nxp-demo-experience` | `wrynose-6.18.37-2.1.0` |
+| `nxp-demo-experience` | `lf-6.18.54_2.2.0` |
+| `nxp-demo-experience-demos-list` | `lf-6.18.54_2.2.0` |
+| `nxp-demo-experience-assets` | `lf-6.18.54_2.2.0` |
+| `meta-nxp-demo-experience` | `wrynose-6.18.54-2.2.0` |
+
+### Changes in the lf-6.18.54_2.2.0 release
+
+- Removed the `imx-wifi-selector`, `imx-video-to-texture`, and `imx-car-navigation` recipes, together with
+  the Python recipes that only served Car Navigation. Wi-Fi configuration is available from the GoPoint
+  home page.
+- Pinned the `imx-gopoint` and `gopoint-base-apps` recipes to the `lf-6.18.54_2.2.0` release commits of the
+  launcher and the example applications package.
+- Added `whinlatter` and `wrynose` to `LAYERSERIES_COMPAT`.
+- Added the Python, Cairo, GObject, and Pango runtime dependencies that `imx-smart-device-gateway` needs,
+  and fixed its espeak-ng installer path.
+- Added `boost` and `opencv` to the build dependencies of `imx-ara2-vision-examples`.
+- Updated `imx-voice-player` to the current `INSANE_SKIP` override syntax.
 
 ### Changes in the lf-6.18.37_2.1.0 release
 
-- Added Ara2 Vision Examples, LLM Edge Studio, VLM Edge Studio, and Smart Device Gateway into GoPoint.
-- Added i.MX 943 support for TSN 802.1Qbv.
-- Bug fixes.
+- Updated the `imx-gopoint` recipe to build the launcher with CMake, install the `gopoint` binary, and
+  install the launcher's Wi-Fi helper scripts.
+- Updated the `imx-smart-device-gateway` recipe to install its scripts from the upstream source instead of
+  local patches and files.
+- Updated the launcher, example applications, and Ara2 Vision Examples, LLM Edge Studio, and VLM Edge
+  Studio recipes to the `lf-6.18.37_2.1.0` revisions.
 
 ## Dependencies
 
@@ -235,10 +248,10 @@ To use this layer standalone, clone it next to your other Yocto layers.
    ```
 
 2. Check out the branch that matches your BSP release. Use a Yocto codename branch such as
-   `wrynose-6.18.37-2.1.0`.
+   `wrynose-6.18.54-2.2.0`.
 
    ```bash
-   git checkout wrynose-6.18.37-2.1.0
+   git checkout wrynose-6.18.54-2.2.0
    ```
 
 3. Confirm which branch you are on before building.
@@ -285,10 +298,15 @@ you need to change the defaults.
 |---|---|---|
 | `GPNT_APPS_FOLDER` | `/opt/gopoint-apps` | Install location on the target for the example applications package |
 | `NXP_DEMO_SRC` | `git://github.com/nxp-imx-support/nxp-demo-experience.git;protocol=https` | Launcher source repository |
-| `NXP_DEMO_BRANCH` | `lf-6.18.37_2.1.0` | Launcher branch fetched by `imx-gopoint_git.bb` |
-| `NXP_DEMO_SRCREV` | Launcher release commit | Launcher revision fetched by `imx-gopoint_git.bb`. Pinned per release so builds are reproducible |
+| `NXP_DEMO_BRANCH` | Launcher release branch | Launcher branch fetched by `imx-gopoint_git.bb` |
 | `NXP_DEMO_LIST_SRC` | `git://github.com/nxp-imx-support/nxp-demo-experience-demos-list.git;protocol=https` | Example applications package repository |
 | `BBFILE_PRIORITY_imx-demo` | `7` | Layer priority |
+
+For example, to pin the launcher to a specific release branch, add the following to `conf/local.conf`.
+
+```text
+NXP_DEMO_BRANCH = "lf-6.18.54_2.2.0"
+```
 
 ### Per-machine demo selection
 
@@ -300,9 +318,9 @@ override. The table below reflects the current contents of that recipe.
 | all machines | `gopoint-base-apps` |
 | `mx8qm-nxp-bsp` | `imx-nnstreamer-examples` |
 | `mx8mm-nxp-bsp` | `imx-smart-kitchen`, `imx-voice-player`, `imx-nnstreamer-examples`, `imx-ebike`, `imx-camera-rotation` |
-| `mx8mp-nxp-bsp` | `imx-smart-kitchen`, `imx-voice-player`, `imx-smart-fitness`, `imx-nnstreamer-examples`, `imx-ebike`, `imx-lane-detection`, `imx-car-navigation`, `imx-camera-rotation`, `imx-ara2-vision-examples`, `imx-llm-edge-studio`, `imx-vlm-edge-studio`, `imx-smart-device-gateway` |
+| `mx8mp-nxp-bsp` | `imx-smart-kitchen`, `imx-voice-player`, `imx-smart-fitness`, `imx-nnstreamer-examples`, `imx-ebike`, `imx-lane-detection`, `imx-camera-rotation`, `imx-ara2-vision-examples`, `imx-llm-edge-studio`, `imx-vlm-edge-studio`, `imx-smart-device-gateway` |
 | `mx8ulp-nxp-bsp` | `imx-camera-rotation` |
-| `mx93-nxp-bsp` | `imx-voice-player`, `imx-smart-kitchen`, `imx-nnstreamer-examples`, `imx-ebike`, `imx-ele-app`, `imx-smart-fitness`, `imx-car-navigation`, `imx-wifi-selector` |
+| `mx93-nxp-bsp` | `imx-voice-player`, `imx-smart-kitchen`, `imx-nnstreamer-examples`, `imx-ebike`, `imx-ele-app`, `imx-smart-fitness` |
 | `mx95-nxp-bsp` | `imx-nnstreamer-examples`, `imx-camera-rotation`, `imx-ara2-vision-examples`, `imx-llm-edge-studio`, `imx-vlm-edge-studio`, `imx-smart-device-gateway` |
 
 ### Image integration
@@ -404,7 +422,7 @@ A minimal end-to-end flow, from cloning this layer to a flashable image, looks l
 # 1. Clone this layer next to your other Yocto layers
 git clone https://github.com/nxp-imx-support/meta-nxp-demo-experience.git
 cd meta-nxp-demo-experience
-git checkout wrynose-6.18.37-2.1.0
+git checkout wrynose-6.18.54-2.2.0
 cd ..
 
 # 2. Set up the build environment for your machine
@@ -418,6 +436,13 @@ bitbake-layers show-layers
 bitbake imx-image-full
 ```
 
+To pin the launcher to a specific release branch, set `NXP_DEMO_BRANCH` in `conf/local.conf` before
+step 4.
+
+```text
+NXP_DEMO_BRANCH = "lf-6.18.54_2.2.0"
+```
+
 For the list of demos included in GoPoint and per-demo instructions, see the
 [GoPoint for i.MX Applications Processors User Guide (GPNTUG)](https://www.nxp.com/doc/GPNTUG) and the
 [example applications package](https://github.com/nxp-imx-support/nxp-demo-experience-demos-list).
@@ -427,7 +452,7 @@ For the list of demos included in GoPoint and per-demo instructions, see the
 | Task | Command |
 |---|---|
 | Clone this layer | `git clone https://github.com/nxp-imx-support/meta-nxp-demo-experience.git` |
-| Switch to a release branch | `git checkout wrynose-6.18.37-2.1.0` |
+| Switch to a release branch | `git checkout wrynose-6.18.54-2.2.0` |
 | Check working tree state | `git status` |
 | Set up the build environment | `DISTRO=fsl-imx-xwayland MACHINE=<machine> source imx-setup-release.sh -b build` |
 | Add this layer to the build | `bitbake-layers add-layer ../sources/meta-nxp-demo-experience` |
@@ -439,7 +464,7 @@ For the list of demos included in GoPoint and per-demo instructions, see the
 | Show the resolved demo list for the machine | `bitbake -e packagegroup-imx-gopoint \| grep "^DEMOS="` |
 | Show the recipe that provides a package | `bitbake-layers show-recipes imx-gopoint` |
 | Clean a recipe before rebuilding | `bitbake -c cleansstate imx-gopoint` |
-| Force a full refetch of a recipe's source | `bitbake -c cleanall imx-gopoint` |
+| Force a refetch of an `AUTOREV` recipe | `bitbake -c cleanall imx-gopoint` |
 | Start the text user interface on the board | `gopoint tui` |
 
 ## Troubleshooting
@@ -451,7 +476,7 @@ For the list of demos included in GoPoint and per-demo instructions, see the
 | BitBake reports that the layer is not compatible with your Yocto series | `LAYERSERIES_COMPAT_imx-demo` in `conf/layer.conf` does not list your Yocto codename | Use the layer branch that matches your BSP release |
 | No GoPoint icon on the Weston desktop | The image was not built from `imx-image-full`, so the `bbappend` did not run | Build `imx-image-full`, or replicate the `weston.ini` launcher entry in your own image recipe |
 | GoPoint starts but the demo list is empty | The example applications package is missing on the target | Confirm `gopoint-base-apps` is installed and that `/opt/gopoint-apps` is populated |
-| The launcher builds an unexpected revision | A stale download or sstate entry is being reused; the launcher recipes pin an explicit `SRCREV` | Confirm `NXP_DEMO_SRCREV` matches the release, then run `bitbake -c cleanall imx-gopoint` to refetch |
+| The launcher builds an unexpected revision | The launcher recipes use `AUTOREV`, so they track the tip of `NXP_DEMO_BRANCH` | Pin `NXP_DEMO_BRANCH`, or run `bitbake -c cleanall imx-gopoint` to refetch |
 | GoPoint window is blank on i.MX 93 | i.MX 93 has no 3D GPU and requires the software QML backend | Use the `imx-image-full` launcher entry, which sets `QMLSCENE_DEVICE=softwarecontext` |
 
 For general BitBake and image build failures, see the
@@ -498,7 +523,7 @@ channel for this project.
 When you report a build issue, include the following so it can be reproduced:
 
 - Your board and SoC, for example i.MX 95 EVK, and the `MACHINE` value you used.
-- The BSP release you are building, for example `lf-6.18.37_2.1.0`.
+- The BSP release you are building, for example `lf-6.18.54_2.2.0`.
 - The branch of this layer that you built from.
 - The `DISTRO` and image target, for example `fsl-imx-xwayland` and `imx-image-full`.
 - The exact BitBake command you ran and the full BitBake error output, including the failing task log.
