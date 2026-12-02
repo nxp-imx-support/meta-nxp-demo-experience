@@ -10,7 +10,7 @@ NXP_DEMO_LIST_SRC ?= "git://github.com/nxp-imx-support/nxp-demo-experience-demos
 
 SRC_URI = "${NXP_DEMO_LIST_SRC};branch=${SRCBRANCH};name=demos"
 
-SRCREV = "4a771af16bf35de763b0a78d4fc00efa14f3e1fa"
+SRCREV = "cebd80999e878902d1d56420862a878c01485c4f"
 
 PV = "lf-6.18.54_2.2.0+git${SRCREV}"
 

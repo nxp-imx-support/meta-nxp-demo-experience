@@ -8,8 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE;md5=c527c8e980c6f87bb58ff58f3351e23d"
 SRC_URI = "${SMART_DEVICE_GATEWAY_SRC};branch=${SRCBRANCH}"
 
 SMART_DEVICE_GATEWAY_SRC ?= "git://github.com/nxp-imx-support/smart-device-gateway.git;protocol=https"
-SRCBRANCH = "release/lf-6.18.54_2.2.0"
-SRCREV = "3332ab2559bce236e6b4b0a1214da2990d29b73f"
+SRCBRANCH = "main"
+SRCREV = "ac245065e28ebf8b0d3b6cbe7b7c4289aed53491"
 
 inherit python_setuptools_build_meta
 

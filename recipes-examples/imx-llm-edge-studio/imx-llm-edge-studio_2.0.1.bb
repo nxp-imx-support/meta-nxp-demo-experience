@@ -8,8 +8,8 @@ LIC_FILES_CHKSUM = "file://LICENSE.txt;md5=c527c8e980c6f87bb58ff58f3351e23d"
 
 SRC_URI = "${LLM_EDGE_STUDIO_SRC};branch=${SRCBRANCH}"
 LLM_EDGE_STUDIO_SRC ?= "git://github.com/nxp-imx-support/llm-edge-studio.git;protocol=https"
-SRCBRANCH = "release/lf-6.18.54_2.2.0"
-SRCREV = "d5253b65c1f3f202166ea5e3ae618880928f0b62"
+SRCBRANCH = "main"
+SRCREV = "3a262cf0e8f1b7cd31b6d0d5c9ffa030018db0ec"
 
 inherit qt6-cmake
 
